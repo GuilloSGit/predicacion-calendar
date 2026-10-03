@@ -2,9 +2,8 @@
 
 Cierre de sesion para **predicacion-calendar** (`~/Projects/predicacion-calendar/`).
 
-Proyecto de un solo repo, **sin remoto** configurado: el cierre termina en un commit
-local prolijo. No hay paso de push (si algun dia se agrega un remoto, sumar el push
-al final, preguntando antes).
+Proyecto de un solo repo con remoto `origin` (GitHub, publico, tambien sirve la
+politica de privacidad por Pages). Commit siempre; push solo si el usuario lo pide.
 
 Ejecutar los pasos en orden. Si la verificacion (paso 4) falla, no se commitea.
 
@@ -54,7 +53,7 @@ probar a mano al menos una vez:
 ./venv/bin/python extract.py <alguna-imagen> 2026 | ./venv/bin/python sync.py --dry-run
 ```
 
-## 5. Commit (sin push)
+## 5. Commit (push solo si se pide)
 
 Conventional Commits, en español o inglés segun venga el historial. Ejemplo:
 
@@ -63,10 +62,10 @@ git add -A
 git commit -m "feat: interfaz tkinter con transcripcion por Gemini"
 ```
 
-No hay remoto: el cierre termina aca. No pushear.
+Push a `origin` solo con pedido explicito del usuario. Sin lineas de atribucion a Claude.
 
 ## 6. Prompt para la proxima sesion
 
-Dejar en el resumen final un prompt autonomo y completo: que esta hecho, que sigue,
+Sobrescribir `NEXT_TASK.md` (raiz del repo) con un prompt autonomo y completo, y mostrarlo en el resumen final: que esta hecho, que sigue,
 como correr las cosas (`./venv/bin/python gui.py`, `sync.py`, tests), y cualquier
 pendiente conocido (ej. quirks de OCR, modelos de Gemini que se cayeron, etc.).

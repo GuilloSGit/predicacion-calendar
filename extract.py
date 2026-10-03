@@ -122,11 +122,11 @@ def image_to_txt(image_path: str, api_key: str | None = None,
                     break
                 ultimo_error = RuntimeError("Gemini devolvio una respuesta vacia.")
             except errors.ClientError as e:
-                if getattr(e, "status_code", None) == 404:  # modelo inexistente: probar el siguiente
+                if getattr(e, "code", None) == 404:  # modelo inexistente: probar el siguiente
                     ultimo_error = e
                     print(f"   {modelo}: no disponible, pruebo el siguiente.", flush=True)
                     break
-                if getattr(e, "status_code", None) == 429:  # rate limit: esperar y reintentar
+                if getattr(e, "code", None) == 429:  # rate limit: esperar y reintentar
                     ultimo_error = e
                     print("   limite de uso (429), reintento…", flush=True)
                     time.sleep(2 * (intento + 1))
@@ -134,7 +134,7 @@ def image_to_txt(image_path: str, api_key: str | None = None,
                 raise
             except errors.ServerError as e:  # 503 alta demanda, 500: reintentar
                 ultimo_error = e
-                print(f"   Gemini con alta demanda ({e.status_code}), reintento…", flush=True)
+                print(f"   Gemini con alta demanda ({getattr(e, 'code', '?')}), reintento…", flush=True)
                 time.sleep(2 * (intento + 1))
                 continue
             except Exception as e:  # noqa: BLE001  timeout / red
