@@ -68,6 +68,11 @@ La interfaz usa Gemini para leer la foto del cuadro. Necesitas una API key grati
 
 o doble clic en **`abrir.command`**.
 
+Si el venv se rompe (por ejemplo al mover la carpeta): borrar `venv/`, recrearlo con
+`/Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -m venv venv` (necesita tkinter) y
+`pip install -r requirements.txt`. En Apple Silicon el lanzador usa `arch -arm64`; sin eso,
+abrir desde Finder puede correr Python bajo Rosetta y fallar con "incompatible architecture".
+
 Pasos en la ventana:
 
 1. **Cargar imagen…** o **Pegar del portapapeles** (sacas un screenshot del cuadro y lo pegas).
