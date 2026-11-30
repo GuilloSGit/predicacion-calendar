@@ -7,3 +7,4 @@ mi-semana.txt
 semana-*.txt
 token.json
 venv/
+.DS_Store
